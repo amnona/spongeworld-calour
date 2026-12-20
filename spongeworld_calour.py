@@ -13,7 +13,15 @@ logger = getLogger(__name__)
 
 
 class SpongeWorld(Database):
-    def __init__(self, exp=None):
+    def __init__(self, exp=None, **kwargs):
+        '''
+        Parameters
+        ----------
+        exp: calour.Experiment, optional
+            the calour Experiment this database is associated with
+        **kwargs: dict, optional
+            the calour config file database section keys (str values) and the section name (as dbname), passed by calour. Not used.
+        '''
         super().__init__(database_name='SpongeWorld', methods=['get'])
 
         # Web address of the bact server
